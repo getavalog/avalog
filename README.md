@@ -22,8 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://getavalog.com/videos/catalog.webm"><img src="https://getavalog.com/landing/catalog.webp" alt="Avalog catalog browser showing avatar items" width="58%"></a>
-  <a href="https://getavalog.com/videos/preview.webm"><img src="https://getavalog.com/landing/preview-panel.webp" alt="Avalog avatar preview panel" width="36.6%"></a>
+  <img src="https://getavalog.com/landing/self-expression.webp" alt="Catalog grid next to an avatar dressed as a bunny in a Santa hat">
 </p>
 
 ## Let your players express themselves

@@ -1,0 +1,50 @@
+const j = require("@devPackages/JestGlobals")
+local deepEquals = require("@src/utils/deepEquals")
+
+j.describe("deepEquals", function()
+	j.it("compares primitives by value", function()
+		j.expect(deepEquals(1, 1)).toBe(true)
+		j.expect(deepEquals("a", "b")).toBe(false)
+		j.expect(deepEquals(1, "1")).toBe(false)
+		j.expect(deepEquals(nil, nil)).toBe(true)
+		j.expect(deepEquals(nil, false)).toBe(false)
+	end)
+
+	j.it("compares Roblox values by value", function()
+		j.expect(deepEquals({ Color3.new(1, 0, 0) }, { Color3.new(1, 0, 0) })).toBe(true)
+		j.expect(deepEquals({ Color3.new(1, 0, 0) }, { Color3.new(0, 0, 0) })).toBe(false)
+	end)
+
+	j.it("treats a table and a non-table as different", function()
+		j.expect(deepEquals({}, nil)).toBe(false)
+		j.expect(deepEquals("a", {})).toBe(false)
+	end)
+
+	j.it("treats different empty tables as equal", function()
+		j.expect(deepEquals({}, {})).toBe(true)
+	end)
+
+	j.it("notices a key missing from either side", function()
+		j.expect(deepEquals({ a = 1 }, {})).toBe(false)
+		j.expect(deepEquals({}, { a = 1 })).toBe(false)
+	end)
+
+	j.it("notices a key that is false on one side and missing on the other", function()
+		j.expect(deepEquals({ a = false }, {})).toBe(false)
+		j.expect(deepEquals({}, { a = false })).toBe(false)
+	end)
+
+	j.it("recurses into nested tables", function()
+		j.expect(deepEquals({ a = { b = { 1, 2 } } }, { a = { b = { 1, 2 } } })).toBe(true)
+		j.expect(deepEquals({ a = { b = { 1, 2 } } }, { a = { b = { 1, 3 } } })).toBe(false)
+	end)
+
+	j.it("is sensitive to array order and length", function()
+		j.expect(deepEquals({ 1, 2 }, { 2, 1 })).toBe(false)
+		j.expect(deepEquals({ 1, 2 }, { 1, 2, 3 })).toBe(false)
+	end)
+
+	j.it("treats NaN as different from itself", function()
+		j.expect(deepEquals(0 / 0, 0 / 0)).toBe(false)
+	end)
+end)

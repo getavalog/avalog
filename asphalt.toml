@@ -1,0 +1,13 @@
+[creator]
+type = "user"
+id = 144146784
+
+[codegen]
+style = "nested"
+
+[inputs.assets]
+path = "assets/**/*"
+output_path = "src/"
+
+[inputs.assets.web]
+"cyclorama.fbx" = { id = 104170857489836 }

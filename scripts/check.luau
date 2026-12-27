@@ -2,13 +2,18 @@ local fs = require("@lune/fs")
 local net = require("@lune/net")
 local process = require("@lune/process")
 
+local sourcemap = require("./lib/sourcemap")
+
 local DEFINITIONS_URL = "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau"
 local DEFINITIONS_DIR = ".luau-lsp"
 local DEFINITIONS_PATH = `{DEFINITIONS_DIR}/globalTypes.d.luau`
 
 local function run(program: string, args: { string }): boolean
 	print(`\n> {program} {table.concat(args, " ")}`)
-	local result = process.exec(program, args, { env = process.env, stdio = "forward" })
+	local result = process.exec(program, args, {
+		env = process.env,
+		stdio = "forward",
+	})
 	return result.ok
 end
 
@@ -29,7 +34,8 @@ local function ensureDefinitions()
 	fs.writeFile(DEFINITIONS_PATH, response.body)
 end
 
-if not run("rojo", { "sourcemap", "default.project.json", "--output", "sourcemap.json" }) then
+-- luau-lsp and darklua both resolve instance paths through the sourcemap
+if not sourcemap.generate() then
 	process.exit(1)
 end
 
@@ -41,16 +47,34 @@ local checks = {
 		program = "luau-lsp",
 		args = {
 			"analyze",
+			"--no-flags-enabled",
+			"--flag:LuauSolverV2=true",
 			"--platform=roblox",
 			"--sourcemap=sourcemap.json",
 			`--definitions=@roblox={DEFINITIONS_PATH}`,
 			"--base-luaurc=.luaurc",
 			"--ignore=Packages/**",
+			"--ignore=DevPackages/**",
 			"src",
+			"model",
+			"tests",
 		},
 	},
-	{ name = "stylua", program = "stylua", args = { "--check", "src" } },
-	{ name = "selene", program = "selene", args = { "src" } },
+	{
+		name = "stylua",
+		program = "stylua",
+		args = { "--check", "src", "model", "scripts", "tests" },
+	},
+	{
+		name = "darklua",
+		program = "darklua",
+		args = { "process", "--config", ".darklua.json", "src/", "dist/src/" },
+	},
+	{
+		name = "darklua tests",
+		program = "darklua",
+		args = { "process", "--config", ".darklua.json", "tests/", "dist/tests/" },
+	},
 }
 
 local failed = {}

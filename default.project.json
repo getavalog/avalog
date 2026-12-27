@@ -1,24 +1,12 @@
 {
 	"name": "avalog",
 	"tree": {
-		"$path": "src/API",
-		"SourceCode": {
-			"$className": "Folder",
-			"Shared": {
-				"$path": "src/Shared",
-				"Zap": {
-					"$path": "network"
-				}
-			},
-			"Storage": {
-				"$path": "src/Storage"
-			},
-			"Server": {
-				"$path": "src/Server"
-			},
-			"Client": {
-				"$path": "src/Client"
-			}
+		"$path": "src",
+		"network": {
+			"$path": "network"
+		},
+		"Licenses": {
+			"$path": "licenses"
 		}
 	}
 }

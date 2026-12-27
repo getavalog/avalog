@@ -1,6 +1,13 @@
 {
+	"languageMode": "strict",
   "lint": {
     "*": false
   },
-  "lintErrors": false
+  "lintErrors": false,
+  "aliases": {
+    "packages": "Packages",
+    "devPackages": "DevPackages",
+    "net": "network",
+    "src": "src"
+  }
 }

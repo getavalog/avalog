@@ -1,0 +1,24 @@
+{
+	"name": "avalog-model",
+	"emitLegacyScripts": false,
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"AvalogModel": {
+				"$path": "model",
+				"Licenses": {
+					"$path": "dist/licenses"
+				},
+				"Packages": {
+					"$path": "Packages",
+					"avalog": {
+						"$path": "dist/src",
+						"network": {
+							"$path": "network"
+						}
+					}
+				}
+			}
+		}
+	}
+}

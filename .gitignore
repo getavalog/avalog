@@ -1,14 +1,28 @@
-.pesde
-pesde.lock
-roblox_packages
-lune_packages
+# Wally
+Packages
+DevPackages
 
+# Darklua
+dist
+
+# Rojo
 sourcemap.json
+sourcemap.project.json
 
-build
+# Environment
+.env
 
-.DS_Store
+# Rodeo
+.rodeo
 
-# network
+# Other
+.claude
 
-globalTypes.d.luau
+# Jest
+.jest-roblox
+
+# luau-lsp
+.luau-lsp
+
+# zap
+network

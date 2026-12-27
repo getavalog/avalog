@@ -5,4 +5,13 @@
 
 [tools]
 lune = "lune-org/lune@0.10.2"
+rojo = "rojo-rbx/rojo@7.7.1"
+wally = "UpliftGames/wally@0.3.2"
+wally-package-types = "JohnnyMorganz/wally-package-types@1.7.0"
+darklua = "seaofvoices/darklua@0.19.0"
+stylua = "JohnnyMorganz/StyLua@2.5.2"
+asphalt = "jackTabsCode/asphalt@2.0.2"
+rodeo = "rodeo-rbx/rodeo@1.3.0"
 luau-lsp = "JohnnyMorganz/luau-lsp@1.70.1"
+zap = "red-blox/zap@0.6.29"
+jest-roblox-cli = "christopher-buss/jest-roblox-cli@0.4.12"

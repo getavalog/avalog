@@ -1,0 +1,19 @@
+{
+	"name": "Avalog",
+	"emitLegacyScripts": false,
+	"tree": {
+		"$path": "model",
+		"Licenses": {
+			"$path": "dist/wally/licenses"
+		},
+		"Packages": {
+			"$path": "Packages",
+			"avalog": {
+				"$path": "dist/wally/src",
+				"network": {
+					"$path": "dist/wally/network"
+				}
+			}
+		}
+	}
+}

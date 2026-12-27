@@ -224,6 +224,8 @@ j.describe("cosmeticModels", function()
 			cosmeticModels.destroy()
 			j.jest.resetModules()
 			services.RunService = createFakeRunService({ IsStudio = true })
+			const constants: any = require("@src/constants")
+			constants.cosmetics.isLoadingDisabled = true
 			cloud = require("@src/cloud") :: any
 			cloud.setAppConfig({
 				latestVersion = "1.0.0",

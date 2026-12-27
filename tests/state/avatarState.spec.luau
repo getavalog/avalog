@@ -226,6 +226,8 @@ j.describe("avatarState", function()
 
 		j.it("prompts instead of wearing a cosmetic in Studio", function()
 			load(false, true)
+			const constants: any = require("@src/constants")
+			constants.cosmetics.isLoadingDisabled = true
 			const promptsState: any = require("@src/state/promptsState")
 			avatarState.toggle(COSMETIC_ITEM)
 			j.expect(avatarState.isWearing(COSMETIC_ITEM)).toBe(false)
@@ -286,12 +288,12 @@ j.describe("avatarState", function()
 			avatarState.toggle(OUTFIT)
 			j.expect(getOutfitDescription).toHaveBeenCalledWith(300)
 			j.expect(avatarState.avatar().face).toBe(5)
-			j.expect(avatarState.items()).toEqual({})
+			j.expect(reelIds()).toEqual({ 5 })
 			j.expect(avatarState.isWearing(OUTFIT)).toBe(false)
 
 			avatarState.toggle(createItem(2))
 			avatarState.toggle(OUTFIT)
-			j.expect(avatarState.items()).toEqual({})
+			j.expect(reelIds()).toEqual({ 5 })
 
 			avatarState.undo()
 			avatarState.undo()

@@ -62,6 +62,8 @@ j.describe("cosmeticPreviewModels", function()
 	j.it("never asks for models in Studio", function()
 		j.jest.resetModules()
 		services.RunService = createFakeRunService({ IsStudio = true })
+		const constants: any = require("@src/constants")
+		constants.cosmetics.isLoadingDisabled = true
 		previews = require("@src/avatar/cosmeticPreviewModels") :: any
 		const accessory = Instance.new("Accessory")
 		accessory.Name = "wings"

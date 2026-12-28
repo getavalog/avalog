@@ -127,6 +127,17 @@ j.describe("Button", function()
 		j.expect(texts(button)).toEqual({})
 	end)
 
+	j.it("colors its icons like its text", function()
+		const button = mount(function()
+			return Button {
+				content = { "rbxassetid://1", "100" },
+			}
+		end)
+		const iconText = button:FindFirstChildWhichIsA("ImageLabel", true).Parent
+		j.expect(iconText:HasTag("child_text-gray-100")).toBe(true)
+		j.expect(iconText:HasTag("child_fill-gray-100")).toBe(true)
+	end)
+
 	j.it("uses its size's padding unless given its own", function()
 		const large = mount(function()
 			return Button {
@@ -158,6 +169,21 @@ j.describe("IconButton and EmoteButton", function()
 			end)
 			j.expect(find(button, "Icon").Image).toBe("rbxassetid://5")
 		end
+	end)
+
+	j.it("tints icons with the theme, but not emote thumbnails", function()
+		const iconButton = mount(function()
+			return IconButton {
+				icon = "rbxassetid://5",
+			}
+		end)
+		const emoteButton = mount(function()
+			return EmoteButton {
+				icon = "rbxassetid://5",
+			}
+		end)
+		j.expect(find(iconButton, "Icon"):HasTag("fill-gray-100")).toBe(true)
+		j.expect(find(emoteButton, "Icon"):HasTag("fill-gray-100")).toBe(false)
 	end)
 
 	j.it("highlights a playing emote", function()
@@ -206,6 +232,29 @@ j.describe("checkboxes and radios", function()
 		j.expect(find(radio, "Fill")).toBeDefined()
 		isOn(false)
 		j.expect(find(checkbox, "Checkmark")).toBeNil()
+	end)
+
+	j.it("color their checkmark to contrast with their surface in any theme", function()
+		const colorsByVariant: { [string]: { surface: string, checkmark: string } } = {
+			primary = {
+				surface = "bg-primary",
+				checkmark = "fill-gray-100",
+			},
+			secondary = {
+				surface = "bg-gray-100",
+				checkmark = "fill-background",
+			},
+		}
+		for variant, colors in colorsByVariant do
+			const checkbox = mount(function()
+				return Checkbox {
+					checked = true,
+					variant = variant,
+				}
+			end)
+			j.expect(checkbox:HasTag(colors.surface)).toBe(true)
+			j.expect(find(checkbox, "Checkmark"):HasTag(colors.checkmark)).toBe(true)
+		end
 	end)
 
 	j.it("asks for the opposite of the current value", function()
@@ -340,6 +389,13 @@ j.describe("CategoryTabs", function()
 end)
 
 j.describe("SearchBar", function()
+	j.it("tints its icon with the theme", function()
+		const bar = mount(function()
+			return SearchBar {}
+		end)
+		j.expect(find(bar, "Icon"):HasTag("fill-gray-100")).toBe(true)
+	end)
+
 	j.it("follows its query and reports typed text", function()
 		const query = v.source("hat")
 		const onChange = j.jest.fn()
@@ -409,6 +465,16 @@ j.describe("Slider", function()
 		progress(-1)
 		j.expect(handle.Position.X.Scale).toBe(0)
 	end)
+
+	j.it("colors its fill and handle with the theme", function()
+		const slider = mount(function()
+			return Slider {
+				progress = 0.5,
+			}
+		end)
+		j.expect(find(slider, "Fill"):HasTag("bg-gray-100")).toBe(true)
+		j.expect(find(slider, "Handle"):HasTag("bg-gray-100")).toBe(true)
+	end)
 end)
 
 j.describe("layout helpers", function()
@@ -420,6 +486,7 @@ j.describe("layout helpers", function()
 		end)
 		j.expect(find(section, "Title").Text).toBe("Sorts")
 		j.expect(find(section, "Title").LayoutOrder).toBe(-1)
+		j.expect(find(section, "Title"):HasTag("text-gray-100")).toBe(true)
 	end)
 
 	j.it("moves the panel slot from the side to the top in portrait", function()

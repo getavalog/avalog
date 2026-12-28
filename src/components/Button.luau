@@ -121,7 +121,7 @@ const function Button(props: Props)
 		end, function()
 			return IconText {
 				tag(function()
-					return `flex flex-row items-center gap-2 {CONTENT_TAGS_BY_SIZE[size()]} *:text-gray-100 *:font-semibold *:align-middle *:whitespace-nowrap`
+					return `flex flex-row items-center gap-2 {CONTENT_TAGS_BY_SIZE[size()]} *:text-gray-100 *:fill-gray-100 *:font-semibold *:align-middle *:whitespace-nowrap`
 				end),
 				content = props.content,
 			}

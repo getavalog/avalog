@@ -65,7 +65,7 @@ const function ItemSections(props: Props)
 
 	const function renderTitle(row: () -> Row)
 		return v.create "TextLabel" {
-			tag("h-7 text-lg text-white font-semibold align-middle whitespace-nowrap"),
+			tag("h-7 text-lg text-gray-100 font-semibold align-middle whitespace-nowrap"),
 			Name = "Title",
 			AnchorPoint = Vector2.new(0, 1),
 			Position = UDim2.fromScale(0, 1),

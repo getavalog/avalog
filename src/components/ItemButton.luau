@@ -136,7 +136,7 @@ const function ItemButton(props: Props)
 							LayoutOrder = 2,
 
 							v.create "ImageLabel" {
-								tag("size-6"),
+								tag("size-6 fill-gray-100"),
 								Name = "RobuxIcon",
 								BackgroundTransparency = 1,
 								Image = assets.icons["robux.svg"],

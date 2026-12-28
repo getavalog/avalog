@@ -23,7 +23,7 @@ const function Section(props: Props)
 
 		v.create "TextLabel" {
 			tag(function()
-				return `{TITLE_TAGS_BY_SIZE[(props.size or "small") :: Size]} text-white font-semibold align-middle whitespace-nowrap`
+				return `{TITLE_TAGS_BY_SIZE[(props.size or "small") :: Size]} text-gray-100 font-semibold align-middle whitespace-nowrap`
 			end),
 			Name = "Title",
 			Text = props.title,

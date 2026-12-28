@@ -71,7 +71,7 @@ const function ItemPanel(props: Props)
 				LayoutOrder = 1,
 
 				v.create "TextLabel" {
-					tag("h-7 text-lg text-white font-semibold align-middle truncate whitespace-nowrap"),
+					tag("h-7 text-lg text-gray-100 font-semibold align-middle truncate whitespace-nowrap"),
 					Name = "Name",
 					LayoutOrder = 1,
 					Text = function()

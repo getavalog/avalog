@@ -14,11 +14,11 @@ type VariantColors = {
 const COLORS_BY_VARIANT: { [Variant]: VariantColors } = {
 	primary = {
 		surface = "primary",
-		checkmark = "white",
+		checkmark = "gray-100",
 	},
 	secondary = {
 		surface = "gray-100",
-		checkmark = "black",
+		checkmark = "background",
 	},
 }
 

@@ -23,7 +23,7 @@ const FILL_STEP = NumberSequence.new({
 
 const COLORS_BY_VARIANT: { [Variant]: string } = {
 	primary = "primary",
-	secondary = "white",
+	secondary = "gray-100",
 }
 
 const function readProgress(props: Props): number

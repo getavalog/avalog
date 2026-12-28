@@ -30,7 +30,7 @@ const function SearchBar(props: Props)
 		},
 
 		v.create "ImageLabel" {
-			tag("size-6"),
+			tag("size-6 fill-gray-100"),
 			Name = "Icon",
 			Image = assets.icons["search.svg"],
 			LayoutOrder = 1,

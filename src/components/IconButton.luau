@@ -28,7 +28,7 @@ const function IconButton(props: Props)
 		padding = props.padding or DEFAULT_PADDING,
 		children = {
 			v.create "ImageLabel" {
-				tag("size-6"),
+				tag("size-6 fill-gray-100"),
 				Name = "Icon",
 				BackgroundTransparency = 1,
 				Image = props.icon,

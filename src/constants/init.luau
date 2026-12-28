@@ -41,7 +41,7 @@ export type HomeSection = {
 
 const CONSTANTS = {
 	name = "Avalog",
-	currentVersion = "2.0.3",
+	currentVersion = "2.0.4",
 	devforumUrl = "https://devforum.roblox.com/t/3513102",
 	permissionsGuideUrl = "https://devforum.roblox.com/t/3513102/94",
 	catalog = {
